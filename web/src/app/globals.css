@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/*
+ * Identidade visual do Confere: o comprovante.
+ * Papel térmico (o fundo), tinta preta, números em mono como na bobina do
+ * caixa. Duas cores que mandam: o verde-limão do "CAIU" (dinheiro de
+ * verdade na conta) e o vermelho do "NÃO ENTREGUE" (golpe).
+ */
+@theme inline {
+  --color-papel: #f5f4ee;
+  --color-papel-2: #ebe9e1;
+  --color-papel-3: #dcd9ce;
+  --color-cartao: #fffffd;
+  --color-tinta: #0e1110;
+  --color-tinta-2: #464c49;
+  --color-tinta-3: #8a908c;
+  --color-linha: rgb(14 17 16 / 0.09);
+  --color-linha-forte: rgb(14 17 16 / 0.18);
+  --color-noite: #0a0c0b;
+  --color-noite-2: #131715;
+  --color-noite-3: #1c221f;
+  --color-noite-linha: rgb(255 255 255 / 0.08);
+
+  --color-sinal: #c6ff3a;
+  --color-sinal-2: #a6e61a;
+  --color-ok: #0d8a54;
+  --color-ok-suave: #d9f2e5;
+  --color-golpe: #ff3b2f;
+  --color-golpe-2: #ff6a5c;
+  --color-golpe-suave: #ffe1dd;
+  --color-alerta: #b86f00;
+  --color-alerta-suave: #fcedd2;
+  --color-azul: #2e5bff;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
+
+  --animate-pulsar: pulsar 1.6s ease-in-out infinite;
+  --animate-varrer: varrer 2.4s ease-in-out infinite;
+  --animate-desliza: desliza 50s linear infinite;
+  --animate-crescer: crescer 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes pulsar {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* A linha de "leitura" que passa pelo comprovante enquanto confere. */
+@keyframes varrer {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1100%);
+    opacity: 0;
+  }
+}
+
+/* Barra de gráfico subindo do zero (CSS puro: termina mesmo com a aba em segundo plano). */
+@keyframes crescer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes desliza {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-sinal);
+  color: var(--color-tinta);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-azul);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grão de papel térmico por cima de tudo. */
+.grao::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Borda serrilhada de comprovante (em cima e embaixo). */
+.serrilha {
+  --dente: 9px;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--dente) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--dente) 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--dente) 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--dente) 51% repeat-x;
+}
+
+/* Linha pontilhada de bobina. */
+.picote {
+  background-image: linear-gradient(to right, var(--color-linha-forte) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Hachura: valor bloqueado/devolvido. */
+.hachura {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 59 47 / 0.16) 0 6px, transparent 6px 12px);
+}
+
+.rolagem-fina {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-papel-3) transparent;
+}
+
+/* O dossiê do MED sai limpo na impressora. */
+@media print {
+  .grao::before,
+  .nao-imprime {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .imprime-limpo {
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,31 @@
+# Segredos e configuração local: nunca vão para o GitHub.
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+
+# Dados locais: banco SQLite e as chaves do Data Protection.
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Next.js / Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Editores e sistema
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

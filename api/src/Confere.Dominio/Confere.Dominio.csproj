@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- O domínio não conhece ASP.NET nem banco: só C# puro, testável sem subir nada. -->
+  <PropertyGroup>
+    <RootNamespace>Confere.Dominio</RootNamespace>
+  </PropertyGroup>
+</Project>

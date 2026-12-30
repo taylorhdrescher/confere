@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Confere.Api/Confere.Api.csproj" />
+    <Project Path="src/Confere.Dominio/Confere.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Confere.Testes/Confere.Testes.csproj" />
+  </Folder>
+</Solution>
